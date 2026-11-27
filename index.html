@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disaster Preparedness - Imus</title>
+  <style>
+    :root {
+      --primary-red: #d94336;
+      --dark-red: #b53226;
+      --accent-orange: #ff9447;
+      --light-bg: #f8f9fa;
+      --text-dark: #222222;
+      --text-muted: #555555;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #e9ecef;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+    }
+
+    /* Main Page Container matching your wireframe */
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 800px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 90vh;
+    }
+
+    /* Header Section */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 25px 15px;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .title-group h1 {
+      color: var(--primary-red);
+      font-size: 1.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .title-group p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .banner-box {
+      background: linear-gradient(135deg, #444, #222);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 340px;
+      border-left: 5px solid #f1c40f;
+    }
+
+    .warning-icon {
+      font-size: 2rem;
+    }
+
+    .banner-text {
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+
+    /* Red Navigation Bar */
+    nav {
+      background-color: var(--primary-red);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 10px;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    nav button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    nav button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Active Orange Pill matching your wireframe */
+    nav button.active {
+      background-color: var(--accent-orange);
+      color: #222;
+      font-weight: 700;
+    }
+
+    /* Page Sections */
+    main {
+      padding: 25px;
+      flex: 1;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Content Grid (Text Left, Photo Right) */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    h2.section-heading {
+      color: var(--primary-red);
+      font-size: 1.5rem;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    p.sub-heading {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    /* Orange Pill Cards from Home Page */
+    .pill-card {
+      background-color: var(--accent-orange);
+      color: #222;
+      padding: 12px 20px;
+      border-radius: 30px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .pill-card:hover {
+      transform: translateX(5px);
+    }
+
+    .pill-card h3 {
+      font-size: 1rem;
+      color: var(--dark-red);
+      text-transform: uppercase;
+    }
+
+    .pill-card p {
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+
+    /* Photo Placeholder Box */
+    .photo-box {
+      border: 2px solid #333;
+      border-radius: 6px;
+      height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--light-bg);
+      text-align: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Checklist Styling for Before/During/After */
+    ul.guide-list {
+      margin-left: 18px;
+      margin-bottom: 15px;
+    }
+
+    ul.guide-list li {
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    /* Emergency Numbers Grid */
+    .hotline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .hotline-card {
+      border: 1.5px solid #ddd;
+      border-left: 6px solid var(--primary-red);
+      border-radius: 8px;
+      padding: 12px 15px;
+      background: #fff;
+    }
+
+    .hotline-card.national {
+      background: #fff5f5;
+      border-color: var(--primary-red);
+    }
+
+    .hotline-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #222;
+      margin-bottom: 6px;
+    }
+
+    .number-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .num-btn {
+      display: inline-block;
+      background: var(--primary-red);
+      color: white;
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .num-btn:hover {
+      background: var(--dark-red);
+    }
+
+    /* Bottom Red Footer Bar */
+    footer {
+      background-color: var(--primary-red);
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 0.8rem;
+      margin-top: auto;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 600px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .banner-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="title-group">
+        <h1>Disaster<br>Preparedness</h1>
+        <p>A key definitive guide • Imus National High School SDRRM</p>
+      </div>
+      <div class="banner-box">
+        <div class="warning-icon">⚠️</div>
+        <div class="banner-text">
+          <strong>STAY ALERT & READY</strong><br>
+          #PagMayKaalamanMayKahandaan
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+      <button class="tab-btn active" onclick="openPage('home', this)">Home</button>
+      <button class="tab-btn" onclick="openPage('before', this)">Before</button>
+      <button class="tab-btn" onclick="openPage('during', this)">During</button>
+      <button class="tab-btn" onclick="openPage('after', this)">After</button>
+      <button class="tab-btn" onclick="openPage('numbers', this)">Emergency Numbers</button>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main>
+      <!-- HOME PAGE -->
+      <section id="home" class="page active">
+        <div class="content-grid">
+          <div>
+            <h2 class="section-heading">Be Prepared, Stay Safe</h2>
+            <p class="sub-heading">Disasters can strike anytime. Know what to do before, during, and after an emergency.</p>
+
+            <div class="pill-card" onclick="openPage('before', document.querySelectorAll('.tab-btn')[1])">
+              <h3>1. Prepare Your Go-Bag</h3>
+              <p>Pack water, canned food, flashlight, first-aid kit, and whistle.</p>
+            </div>
+
+            <div class="pill-card" onclick="openPage('numbers', document.querySelectorAll('.tab-btn')[4])">
+              <h3>2. Know Local Hotlines</h3>
+              <p>Tap here for Imus CDRRMO, BFP, PNP, and Ospital ng Imus numbers.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="photo-box">
+              <!-- Replace src with your own local image file in TrebEdit if desired -->
+              <span style="font-size: 3rem;">🎒</span>
+              <strong style="margin-top:8px;">PHOTO PLACEHOLDER</strong>
+              <small style="color:#666;">Emergency Go-Bag / School Drill</small>
+            </div>
+            <p class="photo-caption">Imus National High School — SDRRM Guide</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 1: BEFORE -->
+      <section id="before" class="page">
+        <div class="content-grid">
+          <div>
+            <h2 class="section-heading">Before a Disaster</h2>
+            <p class="sub-heading">Preparation reduces panic and saves lives.</p>
+            <ul class="guide-list">
+              <li><strong>Build an Emergency Kit:</strong> Store 3 days' worth of drinking water, non-perishable food, medicines, and power banks.</li>
+              <li><strong>Plan Evacuation Routes:</strong> Identify the safest exits at home and school, plus a family meeting area.</li>
+              <li><strong>Secure Heavy Items:</strong> Anchor tall furniture and keep heavy objects on lower shelves.</li>
+              <li><strong>Save Important Contacts:</strong> Keep Imus emergency hotlines written down and saved on your phone.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="photo-box">
+              <span style="font-size: 3rem;">📋</span>
+              <strong style="margin-top:8px;">PHOTO PLACEHOLDER</strong>
+              <small style="color:#666;">Family Evacuation Plan</small>
+            </div>
+            <p class="photo-caption">Always keep your Go-Bag near the exit.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: DURING -->
+      <section id="during" class="page">
+        <div class="content-grid">
+          <div>
+            <h2 class="section-heading">During a Disaster</h2>
+            <p class="sub-heading">Stay calm and protect yourself immediately.</p>
+            <ul class="guide-list">
+              <li><strong>Earthquake:</strong> Perform <em>Drop, Cover, and Hold On</em> under a sturdy desk away from windows.</li>
+              <li><strong>Typhoon / Flood:</strong> Stay indoors, unplug appliances, and move to higher ground if water rises.</li>
+              <li><strong>Fire:</strong> Stay low under smoke, test doors before opening, and never use elevators.</li>
+              <li><strong>Follow Authorities:</strong> Listen to official announcements from Imus CDRRMO and school officials.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="photo-box">
+              <span style="font-size: 3rem;">🛡️</span>
+              <strong style="margin-top:8px;">PHOTO PLACEHOLDER</strong>
+              <small style="color:#666;">Drop, Cover, and Hold</small>
+            </div>
+            <p class="photo-caption">Protect your head and neck at all times.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: AFTER -->
+      <section id="after" class="page">
+        <div class="content-grid">
+          <div>
+            <h2 class="section-heading">After a Disaster</h2>
+            <p class="sub-heading">Watch out for secondary hazards before returning inside.</p>
+            <ul class="guide-list">
+              <li><strong>Check for Injuries:</strong> Administer first aid and call Ospital ng Imus or 911 for serious injuries.</li>
+              <li><strong>Inspect Your Surroundings:</strong> Stay away from damaged buildings, fallen power lines, and floodwaters.</li>
+              <li><strong>Expect Aftershocks:</strong> Be ready to Drop, Cover, and Hold again after an earthquake.</li>
+              <li><strong>Keep Lines Open:</strong> Use text messages instead of calls unless it is a life-threatening emergency.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="photo-box">
+              <span style="font-size: 3rem;">🏥</span>
+              <strong style="margin-top:8px;">PHOTO PLACEHOLDER</strong>
+              <small style="color:#666;">Safety Inspection & First Aid</small>
+            </div>
+            <p class="photo-caption">Wait for official clearance before re-entering buildings.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: EMERGENCY NUMBERS (From your poster) -->
+      <section id="numbers" class="page">
+        <div class="content-grid">
+          <div>
+            <h2 class="section-heading">🚨 Emergency Hotlines</h2>
+            <p class="sub-heading">Tap any number below to call directly from your phone.</p>
+
+            <div class="hotline-grid">
+              <!-- National -->
+              <div class="hotline-card national">
+                <div class="hotline-title">NATIONAL EMERGENCY HOTLINE</div>
+                <div class="number-links">
+                  <a href="tel:911" class="num-btn">📞 DIAL 911</a>
+                </div>
+              </div>
+
+              <!-- Imus CDRRMO -->
+              <div class="hotline-card">
+                <div class="hotline-title">IMUS CDRRMO</div>
+                <div class="number-links">
+                  <a href="tel:09399120887" class="num-btn">0939 912 0887</a>
+                  <a href="tel:0464722623" class="num-btn">(046) 472 2623</a>
+                  <a href="tel:0464722618" class="num-btn">(046) 472 2618</a>
+                  <a href="tel:0464722625" class="num-btn">(046) 472 2625</a>
+                </div>
+              </div>
+
+              <!-- Ospital ng Imus -->
+              <div class="hotline-card">
+                <div class="hotline-title">OSPITAL NG IMUS</div>
+                <div class="number-links">
+                  <a href="tel:0464198300" class="num-btn">(046) 419-8300</a>
+                </div>
+              </div>
+
+              <!-- Imus BFP -->
+              <div class="hotline-card">
+                <div class="hotline-title">IMUS BFP (Bureau of Fire Protection)</div>
+                <div class="number-links">
+                  <a href="tel:0464163032" class="num-btn">(046) 416-3032</a>
+                  <a href="tel:09155283256" class="num-btn">0915-528-3256</a>
+                </div>
+              </div>
+
+              <!-- Imus PNP -->
+              <div class="hotline-card">
+                <div class="hotline-title">IMUS PNP (Philippine National Police)</div>
+                <div class="number-links">
+                  <a href="tel:09985685601" class="num-btn">0998-568-5601</a>
+                  <a href="tel:09477266180" class="num-btn">0947-726-6180</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="photo-box">
+              <span style="font-size: 3rem;">🚒</span>
+              <strong style="margin-top:8px;">IMUS RESPONSE</strong>
+              <small style="color:#666;">24/7 Emergency Dispatch</small>
+            </div>
+            <p class="photo-caption">#SaProudImuseñoDisiplinadoLigtasKaDito</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      Imus National High School • School Disaster Risk Reduction & Management (SDRRM)
+    </footer>
+  </div>
+
+  <script>
+    function openPage(pageId, clickedBtn) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+
+      // Remove orange active highlight from all nav buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // Show selected page and highlight button
+      document.getElementById(pageId).classList.add('active');
+      if (clickedBtn) {
+        clickedBtn.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
+
